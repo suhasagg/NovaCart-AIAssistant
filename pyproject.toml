@@ -1,0 +1,21 @@
+[project]
+name = "novacart-ai-assistant"
+version = "0.2.0"
+description = "Multi-Agent Voice System with an Evaluator for NovaCart E-Commerce"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.40",
+    "langchain>=0.3",
+    "langchain-openai>=0.3",
+    "langgraph>=1.0,<2",
+    "chromadb>=0.5",
+    "langchain-chroma>=0.2",
+    "sounddevice>=0.5",
+    "soundfile>=0.12",
+    "numpy>=1.26",
+    "python-dotenv>=1.0",
+    "pydantic>=2.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
