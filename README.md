@@ -76,11 +76,3 @@ python -m pytest -q
 ```
 
 `test_state.py` tests the real Pydantic schemas and reducer; it can run without LangChain using a stub for the imported message type. `test_graph.py` tests native LangGraph routing with scripted model/tool responses, without an API key, when LangGraph and LangChain are installed. No live API is used in these tests.
-
-## Walkthrough and limitations
-
-See [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) for a file-by-file explanation. This is a teaching application with synthetic data, unauthenticated order lookup, in-memory checkpoints/tickets, prompt-based tool policy and a fallible LLM evaluator. Do not connect it to real customer records without authentication and authorization. The evaluator cannot undo a tool action. Support retries are suppressed after a recorded escalation attempt; the demo ticket tool also reuses an exact open order/issue match. This is not durable transactional idempotency. The demo does not send actual escalation emails. Voice files are temporary and not automatically deleted by the application.
-
-## Usage and redistribution
-
-This educational package contains adapted third-party source code. No new license or ownership claim is made for that material. Verify the necessary permissions before public redistribution or commercial use.
