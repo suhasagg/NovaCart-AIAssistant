@@ -76,3 +76,9 @@ python -m pytest -q
 ```
 
 `test_state.py` tests the real Pydantic schemas and reducer; it can run without LangChain using a stub for the imported message type. `test_graph.py` tests native LangGraph routing with scripted model/tool responses, without an API key, when LangGraph and LangChain are installed. No live API is used in these tests.
+
+## Google Shopping applicability — proposed reference design
+
+![NovaCart: Google Shopping architecture and proposed catalog relationship graph](docs/graphics/google-ads-reference.svg)
+
+This conceptual extension connects Merchant Center listings, store inventory and Shopping campaign metadata. The illustrated knowledge graph and Google integrations are **proposed**, not claims of implemented GraphRAG or live Google connectivity. This is an independent portfolio project, not affiliated with or endorsed by Google.
