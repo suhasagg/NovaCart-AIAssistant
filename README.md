@@ -227,3 +227,106 @@ Google integration references: [Google Ads reporting](https://developers.google.
 
 **Outputs, failure handling and validation:** Measure product recall, compatibility precision, correction budget and policy grounding; no Google benchmark claimed.
 
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Meta catalog recommendation with evaluator corrections.** Reuse current typed LangGraph product/support routing, reducer and evaluator correction loop. Add approved Meta catalog metadata and explicit compatibility facts; do not claim existing GraphRAG.
+
+Independent proposed adaptations; no live Meta integration, official affiliation, internal architecture or measured outcomes claimed. Validate API version, app review, permissions and platform terms before implementing.
+
+### 01. Catalog discovery and ranking
+
+![NovaCart-AIAssistant: Catalog discovery and ranking](docs/graphics/meta-facebook/01-catalog-discovery-and-ranking.svg)
+
+**Concept and step-by-step workflow:** Resolve precise item family, retrieve versioned product candidates, attach source facts and evaluate unsupported claims before synthesis.
+
+**Diagram reading guide:** Text shopping intent → Resolve item family → Retrieve catalog → Rank candidate → Evaluator review. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse product specialist and typed state; add catalog item and variant source keys.
+
+**Expected outputs, failure handling and validation:** Unknown item or stale evidence yields clarification or refusal.
+
+### 02. Product specification graph
+
+![NovaCart-AIAssistant: Product specification graph](docs/graphics/meta-facebook/02-product-specification-graph.svg)
+
+**Concept and step-by-step workflow:** Traverse explicit specification/compatibility relationships after candidate ranking, and separately retrieve warranty policy.
+
+**Diagram reading guide:** Product candidate → Catalog item; Product candidate → Variant; Variant → Connector type; Connector type → Accessory; Product candidate → Warranty policy. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Add proposed graph projection to existing catalog RAG; map Meta catalog identifiers to exact retailer variant.
+
+**Expected outputs, failure handling and validation:** No compatibility inferred from embedding similarity; reject missing model.
+
+### 03. Bounded evaluator feedback loop
+
+![NovaCart-AIAssistant: Bounded evaluator feedback loop](docs/graphics/meta-facebook/03-bounded-evaluator-feedback-loop.svg)
+
+**Concept and step-by-step workflow:** Join required outputs, check each claim, request missing evidence through bounded correction and finalize only supported answer.
+
+**Diagram reading guide:** Supervisor → Product specialist; Supervisor → Support specialist; Product specialist → Evaluator; Support specialist → Evaluator; Evaluator → Correction task; Correction task → Supervisor; Evaluator → Final answer. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse existing evaluator loop and typed reducer; add catalog field-level evidence and attempt count.
+
+**Expected outputs, failure handling and validation:** No infinite correction, invented stock or unsupported warranty; abstain when exhausted.
+
+### 04. Catalog item versioning
+
+![NovaCart-AIAssistant: Catalog item versioning](docs/graphics/meta-facebook/04-catalog-item-versioning.svg)
+
+**Concept and step-by-step workflow:** Normalize item IDs and retailer SKU, compare changed variants, stage complete index and promote only after validation.
+
+**Diagram reading guide:** Authorized catalog feed → Canonical retailer SKU → Validate variant → Index snapshot → Atomic promotion. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Add read-only Meta catalog adapter and versioned index contract; store inventory remains independent.
+
+**Expected outputs, failure handling and validation:** Reject duplicate or incomplete feed, stale price and inconsistent variants.
+
+### 05. Mixed support query join
+
+![NovaCart-AIAssistant: Mixed support query join](docs/graphics/meta-facebook/05-mixed-support-query-join.svg)
+
+**Concept and step-by-step workflow:** Retrieve catalog and support facts independently, synchronize and evaluate each claim against appropriate source.
+
+**Diagram reading guide:** Product and policy request → Catalog facts; Product and policy request → Support policy; Catalog facts → Joined evaluated response; Support policy → Joined evaluated response. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse Product/Support branches and synthesizer; do not use Meta product description as return-policy authority.
+
+**Expected outputs, failure handling and validation:** Missing required evidence prevents full answer; test out-of-order branches.
+
+### 06. Business commerce referral context
+
+![NovaCart-AIAssistant: Business commerce referral context](docs/graphics/meta-facebook/06-business-commerce-referral-context.svg)
+
+**Concept and step-by-step workflow:** Associate authorized referral context when supplied with catalog metadata; do not infer customer identity or rank suitability by advertising association.
+
+**Diagram reading guide:** Catalog item → Business conversation reference; Catalog item → Ad creative reference; Catalog item → Store variant; Source permission → Business conversation reference. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Add optional read-only context adapter; keep catalog ranking independent from referral and ad metadata.
+
+**Expected outputs, failure handling and validation:** Missing context remains unknown; no deterministic attribution or automated targeting.
+
+### 07. Two-product comparison
+
+![NovaCart-AIAssistant: Two-product comparison](docs/graphics/meta-facebook/07-two-product-comparison.svg)
+
+**Concept and step-by-step workflow:** Retrieve exact models, verify explicit compatibility and price/stock evidence, compare policy and produce a supported answer.
+
+**Diagram reading guide:** Compare two laptops → Resolve exact variants → Verify port and dock → Check policy → Evaluated comparison. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse evaluator loop, add deterministic spec-edge checks and provenance to Product Agent output.
+
+**Expected outputs, failure handling and validation:** If port/model ambiguous ask follow-up; no unsupported accessory recommendation.
+
+### 08. Catalog evaluator test matrix
+
+![NovaCart-AIAssistant: Catalog evaluator test matrix](docs/graphics/meta-facebook/08-catalog-evaluator-test-matrix.svg)
+
+**Concept and step-by-step workflow:** Use labeled synthetic catalog items and scripted tool responses to validate correction and branch synchronization.
+
+**Diagram reading guide:** Independent dimensions: Product recall; Variant precision; Compatibility evidence; Correction limit; Policy grounding; Freshness refusal. No measured values are implied.
+
+**How to adapt the current repository:** Extend test_state.py/test_graph.py with mocked Meta catalog records and adversarial near-match variants.
+
+**Expected outputs, failure handling and validation:** No live access, purchase or measured Meta commerce performance claimed.
+
+Official references: [Meta developer docs](https://developers.facebook.com/docs/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview).
