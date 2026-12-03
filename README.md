@@ -330,3 +330,83 @@ Independent proposed adaptations; no live Meta integration, official affiliation
 **Expected outputs, failure handling and validation:** No live access, purchase or measured Meta commerce performance claimed.
 
 Official references: [Meta developer docs](https://developers.facebook.com/docs/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview).
+
+## Amazon / AWS engineering — repository-specific visual gallery
+
+**Amazon catalog recommendation with bounded evaluator repair.** Reuse native model/tool subgraphs, Send, Command, ChromaDB, MemorySaver and evaluator feedback loop.
+
+These are independent adaptation designs, not claims of internal Amazon architecture, live account access, deployment or measured outcomes. Verify service region, IAM, permissions, licensing and interface compatibility before implementation.
+
+### 01. Catalog candidate selection
+
+![NovaCart-AIAssistant: Catalog candidate selection](docs/graphics/amazon-aws/01-catalog-candidate-selection.svg)
+
+**Concept and step-by-step workflow:** Resolve precise product family, retrieve catalog candidates, map authorized seller metadata to store variant and attach source IDs.
+
+**Diagram reading guide:** Shopping intent → Exact variant resolution → Chroma retrieval → ASIN mapping → Ranked evidence. Arrows show the conceptual processing order; parallel branches, alternative paths and checks follow the workflow explanation.
+
+**How to adapt the current repository:** Add approved SP-API Catalog Items adapter and optional Bedrock embeddings behind existing Chroma ingestion; preserve baseline.
+
+**Expected outputs, failure handling and validation:** Unknown variant or stale mapping requires clarification; no proprietary ranking claim.
+
+### 02. Evaluator correction cycle
+
+![NovaCart-AIAssistant: Evaluator correction cycle](docs/graphics/amazon-aws/02-evaluator-correction-cycle.svg)
+
+**Concept and step-by-step workflow:** Join required specialist outputs, validate each claim and request missing evidence via evaluator feedback. Stop on budget exhaustion.
+
+**Diagram reading guide:** Orchestrator → Product and support agents → Synthesizer → Evaluator → Bounded correction task. Arrows show the conceptual processing order; parallel branches, alternative paths and checks follow the workflow explanation.
+
+**How to adapt the current repository:** Reuse existing evaluator → orchestrator route and typed state; add per-field evidence for stock, fit, price and policy.
+
+**Expected outputs, failure handling and validation:** No infinite correction or generated evidence; unsupported claims removed or abstained.
+
+### 03. Native tool loop and guarded routing
+
+![NovaCart-AIAssistant: Native tool loop and guarded routing](docs/graphics/amazon-aws/03-native-tool-loop-and-guarded-routing.svg)
+
+**Concept and step-by-step workflow:** Execute native model-to-tool loop with validated tool schemas; tool output remains evidence and cannot grant authority.
+
+**Diagram reading guide:** Specialist model → Typed tool request → Scope and schema gate → Catalog or policy read → Tool result. Arrows show the conceptual processing order; parallel branches, alternative paths and checks follow the workflow explanation.
+
+**How to adapt the current repository:** Retain LangGraph tool subgraphs; optionally expose narrow catalog tools via AgentCore Gateway and use Bedrock model adapter.
+
+**Expected outputs, failure handling and validation:** Unknown tool or scope denied before execution; test malicious tool result.
+
+### 04. Order support interrupt
+
+![NovaCart-AIAssistant: Order support interrupt](docs/graphics/amazon-aws/04-order-support-interrupt.svg)
+
+**Concept and step-by-step workflow:** Pause when required order reference missing, resume same scoped thread after clarification and retrieve only permitted retailer order.
+
+**Diagram reading guide:** Order question → Missing order reference → Interrupt and checkpoint → User provides details → Authorized support lookup. Arrows show the conceptual processing order; parallel branches, alternative paths and checks follow the workflow explanation.
+
+**How to adapt the current repository:** Reuse support subgraph interrupt/Command resume; separate seller order access from personal buyer account access.
+
+**Expected outputs, failure handling and validation:** Wrong user/order or stale checkpoint denied; no guessed order status.
+
+### 05. Catalog version and stock boundary
+
+![NovaCart-AIAssistant: Catalog version and stock boundary](docs/graphics/amazon-aws/05-catalog-version-and-stock-boundary.svg)
+
+**Concept and step-by-step workflow:** Stage catalog updates, normalize variants and source timestamps, then refresh authoritative retailer availability before recommendation.
+
+**Diagram reading guide:** Approved listing snapshot → Normalize SKU and marketplace → Validate index → Retrieve current store stock → Cited comparison. Arrows show the conceptual processing order; parallel branches, alternative paths and checks follow the workflow explanation.
+
+**How to adapt the current repository:** Use Chroma snapshot/version contract and proposed seller catalog adapter; store inventory remains source of truth.
+
+**Expected outputs, failure handling and validation:** Partial update, changed price or missing availability reported explicitly.
+
+### 06. Correction-loop evaluation
+
+![NovaCart-AIAssistant: Correction-loop evaluation](docs/graphics/amazon-aws/06-correction-loop-evaluation.svg)
+
+**Concept and step-by-step workflow:** Test mixed requests and adversarial near-match variants; inspect actual correction count, citations and final answer.
+
+**Diagram reading guide:** Labeled shopping case → Product evidence → Policy evidence → Evaluator transitions → Final supported answer. Arrows show the conceptual processing order; parallel branches, alternative paths and checks follow the workflow explanation.
+
+**How to adapt the current repository:** Extend current graph/state tests with mock Amazon catalog, order-policy and model responses; compare baseline and candidate.
+
+**Expected outputs, failure handling and validation:** No real purchase, platform access or measured Amazon commerce benchmark.
+
+References: [Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/) · [Nova Act](https://docs.aws.amazon.com/nova-act/latest/userguide/what-is-nova-act.html) · [Selling Partner API](https://developer-docs.amazon.com/sp-api/docs/what-is-the-selling-partner-api).
